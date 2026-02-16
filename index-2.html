@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vanni Partners | Deal Origination Infrastructure</title>
+  <meta name="description" content="Proprietary acquisition systems delivering continuous pre-qualified deal flow for capital-intensive verticals.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    /* ========================================
+       CSS VARIABLES
+       ======================================== */
+    :root {
+      --bg-primary: #FFF5EA;
+      --bg-secondary: #FBF3E5;
+      --accent-brown: #290900;
+      --text-light: #FFF5EA;
+      --text-light-alt: #FBF3E5;
+      --text-dark: #290900;
+
+      /* Typography
+         Canela → Cormorant Garamond (closest Google Fonts match)
+         Meno Banner → Playfair Display (closest Google Fonts match)
+         If you have Canela/Meno Banner licensed, swap via @font-face */
+      --font-logo: 'Brigade', 'Playfair Display', 'Georgia', serif;
+      --font-headline: 'Playfair Display', 'Georgia', serif;
+      --font-nav: 'Playfair Display', 'Georgia', serif;
+      --font-subheadline: 'Lato', 'Helvetica Neue', sans-serif;
+      --font-body: 'Lato', 'Helvetica Neue', sans-serif;
+
+      /* Spacing */
+      --space-xs: 8px;
+      --space-sm: 16px;
+      --space-md: 24px;
+      --space-lg: 40px;
+      --space-xl: 64px;
+      --space-2xl: 96px;
+      --space-3xl: 128px;
+
+      /* Transitions */
+      --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+      --duration-default: 500ms;
+    }
+
+    /* ========================================
+       RESET & BASE
+       ======================================== */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+      scroll-snap-type: y proximity;
+      background-color: #1e130b;
+    }
+
+    body {
+      background-color: #1e130b;
+      color: var(--text-dark);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: var(--accent-brown);
+      color: var(--text-light);
+    }
+
+    /* ========================================
+       NAVIGATION
+       ======================================== */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 0 var(--space-lg);
+      background-color: var(--bg-primary);
+      transition: backdrop-filter 400ms var(--ease-smooth);
+    }
+
+    .nav.scrolled {
+      background-color: var(--bg-primary);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .nav-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+      border-bottom: 1px solid transparent;
+      transition: border-color 400ms var(--ease-smooth);
+    }
+
+    .nav.scrolled .nav-inner {
+      border-bottom-color: rgba(41, 9, 0, 0.08);
+    }
+
+    /* Logo */
+    .nav-logo {
+      font-family: var(--font-logo);
+      font-size: 35px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--text-dark);
+      text-decoration: none;
+      transition: opacity 300ms var(--ease-smooth);
+      line-height: 1;
+    }
+
+    .nav-logo:hover {
+      opacity: 0.7;
+    }
+
+    /* Nav links container */
+    .nav-links {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 0;
+      white-space: nowrap;
+    }
+
+    .nav-link {
+      font-family: var(--font-nav);
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--text-dark);
+      text-decoration: none;
+      transition: opacity 300ms var(--ease-smooth);
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    .nav-link:hover {
+      opacity: 0.6;
+    }
+
+    .nav-separator {
+      font-family: var(--font-nav);
+      font-size: 18px;
+      color: var(--text-dark);
+      opacity: 0.25;
+      margin: 0 20px;
+      user-select: none;
+    }
+
+    .nav-link-cta {
+      font-family: var(--font-nav);
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--text-dark);
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 2px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      transition: opacity 300ms var(--ease-smooth);
+    }
+
+    .nav-link-cta::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--text-dark);
+      transition: width 400ms var(--ease-smooth);
+    }
+
+    .nav-link-cta:hover {
+      opacity: 0.6;
+    }
+
+    .nav-link-cta:hover::after {
+      width: 100%;
+    }
+
+    /* ========================================
+       HERO SECTION
+       ======================================== */
+    .hero {
+      min-height: calc(100vh - 10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 108px var(--space-lg) var(--space-3xl);
+      position: relative;
+      overflow: hidden;
+      background-color: var(--bg-primary);
+    }
+
+    .hero-content {
+      max-width: 960px;
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    /* Eyebrow */
+    .hero-eyebrow {
+      font-family: var(--font-subheadline);
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-dark);
+      margin-bottom: var(--space-md);
+
+      /* Animation */
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 1000ms var(--ease-smooth) 200ms forwards;
+      --fade-target-opacity: 0.6;
+    }
+
+    /* Divider line */
+    .hero-divider {
+      width: 48px;
+      height: 1px;
+      background: var(--text-dark);
+      margin-bottom: var(--space-md);
+
+      /* Animation */
+      opacity: 0;
+      transform: scaleX(0);
+      animation: scaleIn 800ms var(--ease-smooth) 500ms forwards;
+    }
+
+    /* Headline */
+    .hero-headline {
+      font-family: var(--font-headline);
+      font-size: clamp(44px, 5.5vw, 80px);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      color: var(--text-dark);
+      margin-bottom: 26px;
+      max-width: 880px;
+
+      /* Animation */
+      opacity: 0;
+      transform: translateY(40px);
+      animation: fadeUp 1200ms var(--ease-smooth) 400ms forwards;
+    }
+
+    /* Subheadline */
+    .hero-subheadline {
+      font-family: var(--font-subheadline);
+      font-size: clamp(17px, 1.8vw, 22px);
+      font-weight: 300;
+      line-height: 1.55;
+      color: var(--text-dark);
+      max-width: 600px;
+      margin-bottom: 41px;
+
+      /* Animation */
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 1200ms var(--ease-smooth) 600ms forwards;
+      --fade-target-opacity: 0.65;
+    }
+
+    /* ========================================
+       CTA BUTTON
+       ======================================== */
+    .button-wrapper {
+      position: relative;
+      width: 284px;
+      height: 56px;
+      margin-top: 3px;
+
+      /* Animation */
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 1000ms var(--ease-smooth) 800ms forwards;
+    }
+
+    .button-frame {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 284px;
+      height: 56px;
+      border: 2.5px solid var(--accent-brown);
+      border-radius: 0;
+      background: var(--bg-primary);
+      z-index: 1;
+      transform: translate(8px, 8px);
+      transition: transform var(--duration-default) var(--ease-smooth);
+      pointer-events: none;
+    }
+
+    .main-button {
+      position: relative;
+      z-index: 2;
+      width: 284px;
+      height: 56px;
+      background: var(--accent-brown);
+      color: var(--text-light);
+      border: none;
+      border-radius: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: 'TT Chocolates', var(--font-subheadline);
+      font-size: 14px;
+      font-weight: 500;
+      font-style: italic;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: transform 300ms var(--ease-smooth),
+                  box-shadow 300ms var(--ease-smooth);
+    }
+
+    .main-button .arrow-icon {
+      display: inline-flex;
+      align-items: flex-start;
+      font-family: var(--font-headline);
+      font-size: 1.35em;
+      line-height: 0.72;
+      transition: transform var(--duration-default) var(--ease-smooth);
+    }
+
+    /* Hover States */
+    .button-wrapper:hover .button-frame {
+      transform: translate(0, 0);
+    }
+
+    .button-wrapper:hover .main-button .arrow-icon {
+      transform: rotate(-45deg) scale(1.01);
+    }
+
+    /* Focus States */
+    .main-button:focus-visible {
+      outline: 2px solid var(--accent-brown);
+      outline-offset: 4px;
+    }
+
+    /* ========================================
+       STATS SECTION
+       ======================================== */
+    .stats-section {
+      background: var(--accent-brown);
+      padding: 120px var(--space-lg);
+    }
+
+    .stats-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 80px;
+    }
+
+    .stat-item {
+      flex: 1;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .stat-number {
+      font-family: var(--font-headline);
+      font-size: clamp(48px, 5vw, 72px);
+      font-weight: 700;
+      color: var(--text-light);
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-label {
+      font-family: var(--font-subheadline);
+      font-size: 16px;
+      font-weight: 400;
+      color: rgba(245, 245, 245, 0.7);
+      letter-spacing: 0.02em;
+    }
+
+    /* Dividers between stats */
+    .stat-divider {
+      width: 1px;
+      height: 80px;
+      background: rgba(255, 245, 234, 0.12);
+      align-self: center;
+      flex-shrink: 0;
+    }
+
+    /* ========================================
+       CAPABILITIES SECTION (Stacking + Reveal)
+       ======================================== */
+    .capabilities {
+      background: var(--bg-primary);
+      position: relative;
+      padding-top: 30px;
+      padding-bottom: 30px;
+      scroll-snap-type: y mandatory;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      scroll-margin-top: 110px;
+    }
+
+    .cap-card {
+      position: sticky;
+      top: 110px;
+      z-index: calc(var(--card-index) + 1);
+      background: var(--accent-brown);
+      border-radius: 0;
+      width: 1100px;
+      max-width: calc(100% - 80px);
+      margin: 0 auto 35px;
+      padding: 80px 80px 140px 80px;
+      min-height: 800px;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+
+    .cap-spacer {
+      height: 150vh;
+      position: relative;
+      pointer-events: none;
+    }
+
+    .cap-content {
+      max-width: 750px;
+    }
+
+    .cap-eyebrow {
+      font-family: var(--font-headline);
+      font-size: 27px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-light);
+      margin-bottom: 24px;
+    }
+
+    .cap-main-copy {
+      font-family: var(--font-subheadline);
+      font-size: 23px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: rgba(245, 245, 245, 0.9);
+      margin-bottom: 40px;
+    }
+
+    .cap-subs {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .cap-sub-item {
+      position: relative;
+      padding-left: 23px;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+
+    /* Background track — always visible */
+    .cap-sub-track {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: rgba(255, 245, 234, 0.2);
+    }
+
+    /* Active fill — grows with scroll */
+    .cap-sub-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 3px;
+      height: 0%;
+      background: var(--text-light);
+      transition: opacity 100ms ease-out;
+      opacity: 0;
+    }
+
+    .cap-sub-fill.active {
+      opacity: 1;
+    }
+
+    .cap-sub-head {
+      font-family: var(--font-subheadline);
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--text-light);
+      margin-bottom: 6px;
+    }
+
+    .cap-sub-reveal {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 500ms ease-out, transform 500ms ease-out;
+    }
+
+    .cap-sub-reveal.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .cap-sub-text {
+      font-family: var(--font-subheadline);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.6;
+      color: rgba(245, 245, 245, 0.75);
+    }
+
+    /* ========================================
+       TRACK RECORD SECTION
+       ======================================== */
+    .track-record {
+      background: var(--accent-brown);
+      padding: 120px 0 120px;
+      margin-top: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .track-record-title {
+      font-family: var(--font-headline);
+      font-size: 48px;
+      font-weight: 500;
+      text-align: center;
+      color: var(--text-light);
+      margin-bottom: 60px;
+      letter-spacing: -0.01em;
+    }
+
+    .track-record-scroll-container {
+      width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .track-record-scroll-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    .track-record-cards {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      padding: 0 calc(50% - 440px);
+      min-width: max-content;
+      position: relative;
+    }
+
+    .track-card {
+      flex-shrink: 0;
+      width: 400px;
+      height: 280px;
+      background: var(--bg-secondary);
+      border-radius: 0;
+      padding: 50px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+      position: relative;
+      will-change: transform;
+    }
+
+    .track-card-number {
+      font-family: var(--font-headline);
+      font-size: 52px;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .track-card-desc1,
+    .track-card-desc2 {
+      font-family: var(--font-subheadline);
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--text-dark);
+      opacity: 0.9;
+      line-height: 1.3;
+    }
+
+    .track-card-desc2 {
+      font-size: 16px;
+      opacity: 0.7;
+    }
+
+    .track-card-time {
+      font-family: var(--font-subheadline);
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text-dark);
+      opacity: 0.5;
+      margin-top: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .track-divider {
+      flex-shrink: 0;
+      width: 1px;
+      height: 196px;
+      background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        transparent 15%,
+        rgba(41, 9, 0, 0.18) 15%,
+        rgba(41, 9, 0, 0.18) 85%,
+        transparent 85%,
+        transparent 100%
+      );
+      margin: 0 40px;
+    }
+
+    /* Edge fade gates - viewport level overlays on track-record section */
+    .track-record::before,
+    .track-record::after {
+      content: '';
+      position: absolute;
+      top: 120px;
+      bottom: 120px;
+      width: 70px;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .track-record::before {
+      left: 0;
+      background: linear-gradient(to right, 
+        var(--accent-brown) 0%,
+        rgba(41, 9, 0, 0.9) 20%,
+        rgba(41, 9, 0, 0.6) 40%,
+        rgba(41, 9, 0, 0.3) 60%,
+        rgba(41, 9, 0, 0.1) 80%,
+        rgba(41, 9, 0, 0) 100%
+      );
+    }
+
+    .track-record::after {
+      right: 0;
+      background: linear-gradient(to left,
+        var(--accent-brown) 0%,
+        rgba(41, 9, 0, 0.9) 20%,
+        rgba(41, 9, 0, 0.6) 40%,
+        rgba(41, 9, 0, 0.3) 60%,
+        rgba(41, 9, 0, 0.1) 80%,
+        rgba(41, 9, 0, 0) 100%
+      );
+    }
+
+    /* ========================================
+       FINAL CTA SECTION
+       ======================================== */
+    .final-cta {
+      background: var(--bg-primary);
+      padding: 160px var(--space-lg) 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .final-cta-content {
+      max-width: 960px;
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .final-cta-headline {
+      font-family: var(--font-headline);
+      font-size: clamp(36px, 4vw, 56px);
+      font-weight: 500;
+      line-height: 1.0;
+      letter-spacing: -0.01em;
+      color: var(--text-dark);
+      margin-bottom: -15px;
+    }
+
+    .final-cta-subheadline {
+      font-family: var(--font-subheadline);
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.0;
+      color: var(--text-dark);
+      opacity: 0.7;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ========================================
+       FOOTER
+       ======================================== */
+    .footer {
+      background: #1e130b;
+      padding: 60px var(--space-lg) 60px;
+    }
+
+    .footer-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      text-align: center;
+    }
+
+    .footer-copyright {
+      font-family: var(--font-subheadline);
+      font-size: 13px;
+      font-weight: 400;
+      color: rgba(251, 243, 229, 0.5);
+      margin: 0;
+      letter-spacing: 0.01em;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-link {
+      font-family: var(--font-subheadline);
+      font-size: 13px;
+      font-weight: 400;
+      color: rgba(251, 243, 229, 0.7);
+      text-decoration: none;
+      transition: color 300ms var(--ease-smooth);
+    }
+
+    .footer-link:hover {
+      color: var(--text-light-alt);
+    }
+
+    .footer-separator {
+      font-family: var(--font-subheadline);
+      font-size: 13px;
+      color: rgba(251, 243, 229, 0.3);
+    }
+    }
+
+    /* ========================================
+       HAMBURGER MENU
+       ======================================== */
+    .hamburger {
+      display: none;
+      position: fixed;
+      top: 18px;
+      right: var(--space-lg);
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 10px;
+      width: 44px;
+      height: 44px;
+      z-index: 1100;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .hamburger:focus-visible {
+      outline: 2px solid var(--accent-brown);
+      outline-offset: 4px;
+    }
+
+    .hamburger-line {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text-dark);
+      transition: transform 500ms ease-in-out, opacity 500ms ease-in-out;
+      transform-origin: center;
+    }
+
+    /* Active: top & bottom lines merge into middle → minus */
+    .hamburger.active .hamburger-line:nth-child(1) {
+      transform: translateY(8px);
+    }
+
+    .hamburger.active .hamburger-line:nth-child(3) {
+      transform: translateY(-8px);
+    }
+
+    /* ========================================
+       MOBILE MENU DROPDOWN
+       ======================================== */
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 33.333%;
+      min-width: 260px;
+      background: var(--bg-primary);
+      z-index: 1050;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 var(--space-lg);
+      box-shadow: -2px 0 12px rgba(0, 0, 0, 0.08);
+      transform: translateX(100%);
+      visibility: hidden;
+      transition: transform 500ms ease-in-out,
+                  visibility 0ms linear 500ms;
+    }
+
+    .mobile-menu.active {
+      transform: translateX(0);
+      visibility: visible;
+      transition: transform 500ms ease-in-out,
+                  visibility 0ms linear 0ms;
+    }
+
+    .mobile-menu-links {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .mobile-menu-link {
+      font-family: var(--font-nav);
+      font-size: 23px;
+      font-weight: 400;
+      color: var(--text-dark);
+      text-decoration: none;
+      transition: opacity 300ms var(--ease-smooth);
+    }
+
+    .mobile-menu-link:hover,
+    .mobile-menu-link:focus {
+      opacity: 0.6;
+    }
+
+    .mobile-menu-link:focus-visible {
+      outline: 2px solid var(--text-dark);
+      outline-offset: 4px;
+    }
+
+    /* ========================================
+       ANIMATIONS
+       ======================================== */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(var(--fade-distance, 30px));
+      }
+      to {
+        opacity: var(--fade-target-opacity, 1);
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scaleX(0);
+      }
+      to {
+        opacity: 0.15;
+        transform: scaleX(1);
+      }
+    }
+
+    /* ========================================
+       RESPONSIVE - NAV BREAKPOINT (1100px)
+       Nav links can't fit in one row below this.
+       ======================================== */
+    @media (max-width: 1100px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+    }
+
+    /* ========================================
+       RESPONSIVE - TABLET (768px)
+       ======================================== */
+    @media (max-width: 768px) {
+      .nav {
+        padding: 0 var(--space-md);
+      }
+
+      .nav-inner {
+        height: 68px;
+      }
+
+      .nav-logo {
+        font-size: 28px;
+      }
+
+      .hamburger {
+        top: 12px;
+        right: var(--space-md);
+      }
+
+      .hero {
+        padding: var(--space-2xl) var(--space-md);
+        min-height: 100svh;
+      }
+
+      .hero-headline {
+        font-size: clamp(38px, 7vw, 56px);
+        margin-bottom: 22px;
+      }
+
+      .hero-subheadline {
+        font-size: 18px;
+        max-width: 480px;
+        margin-bottom: 36px;
+      }
+
+      .hero-eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.18em;
+      }
+
+      .stats-section {
+        padding: 80px var(--space-md);
+      }
+
+      .stats-inner {
+        gap: 40px;
+      }
+
+      .stat-number {
+        font-size: 48px;
+      }
+
+      .stat-label {
+        font-size: 14px;
+      }
+
+      .stat-divider {
+        height: 60px;
+      }
+
+      /* Capabilities - Tablet */
+      .cap-card {
+        top: 68px;
+        width: 700px;
+        max-width: calc(100% - 48px);
+        padding: 60px 60px 100px 60px;
+        margin-bottom: 30px;
+        min-height: 700px;
+      }
+
+      .cap-content {
+        max-width: 550px;
+      }
+
+      .cap-eyebrow {
+        font-size: 22px;
+      }
+
+      .cap-main-copy {
+        font-size: 19px;
+      }
+
+      .cap-sub-head {
+        font-size: 15px;
+      }
+
+      .cap-sub-text {
+        font-size: 14px;
+      }
+
+      .capabilities {
+        padding-bottom: 30px;
+        scroll-margin-top: 98px;
+      }
+
+      /* Track Record - Tablet */
+      .track-record {
+        padding: 80px 0 80px;
+      }
+
+      .track-record-title {
+        font-size: 38px;
+        margin-bottom: 48px;
+      }
+
+      .track-record-cards {
+        padding: 0 calc(50% - 385px);
+      }
+
+      .track-card {
+        width: 350px;
+        height: 260px;
+        padding: 40px 32px;
+      }
+
+      .track-card-number {
+        font-size: 46px;
+      }
+
+      .track-card-desc1,
+      .track-card-desc2 {
+        font-size: 16px;
+      }
+
+      .track-card-time {
+        font-size: 13px;
+      }
+
+      .track-divider {
+        height: 180px;
+        margin: 0 32px;
+      }
+
+      .track-record::before,
+      .track-record::after {
+        width: 60px;
+        top: 80px;
+        bottom: 80px;
+        z-index: 100;
+      }
+
+      .track-record::before {
+        background: linear-gradient(to right, 
+          var(--accent-brown) 0%,
+          rgba(41, 9, 0, 0.9) 20%,
+          rgba(41, 9, 0, 0.6) 40%,
+          rgba(41, 9, 0, 0.3) 60%,
+          rgba(41, 9, 0, 0.1) 80%,
+          rgba(41, 9, 0, 0) 100%
+        );
+      }
+
+      .track-record::after {
+        background: linear-gradient(to left,
+          var(--accent-brown) 0%,
+          rgba(41, 9, 0, 0.9) 20%,
+          rgba(41, 9, 0, 0.6) 40%,
+          rgba(41, 9, 0, 0.3) 60%,
+          rgba(41, 9, 0, 0.1) 80%,
+          rgba(41, 9, 0, 0) 100%
+        );
+      }
+
+      /* Final CTA - Tablet */
+      .final-cta {
+        padding: 120px var(--space-md) 120px;
+      }
+
+      .final-cta-headline {
+        font-size: 42px;
+        line-height: 1.0;
+        margin-bottom: -12px;
+      }
+
+      .final-cta-subheadline {
+        font-size: 17px;
+        line-height: 1.0;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* Footer - Tablet */
+      .footer {
+        padding: 48px var(--space-md) 48px;
+      }
+
+      .footer-link {
+        font-size: 12px;
+      }
+
+      .footer-copyright {
+        font-size: 12px;
+      }
+
+      .footer-separator {
+        font-size: 12px;
+      }
+    }
+
+    /* ========================================
+       RESPONSIVE - MOBILE (375px)
+       ======================================== */
+    @media (max-width: 480px) {
+      .nav {
+        padding: 0 var(--space-sm);
+      }
+
+      .nav-inner {
+        height: 60px;
+      }
+
+      .nav-logo {
+        font-size: 24px;
+      }
+
+      .hamburger {
+        top: 12px;
+        right: var(--space-sm);
+        z-index: 1200;
+      }
+
+      .hero {
+        padding: var(--space-xl) var(--space-sm);
+        padding-top: var(--space-2xl);
+      }
+
+      .hero-eyebrow {
+        font-size: 10px;
+        letter-spacing: 0.15em;
+        margin-bottom: var(--space-sm);
+      }
+
+      .hero-headline {
+        font-size: 36px;
+        line-height: 1.1;
+        margin-bottom: 20px;
+      }
+
+      .hero-subheadline {
+        font-size: 16px;
+        line-height: 1.5;
+        margin-bottom: 32px;
+      }
+
+      .hero-divider {
+        margin-bottom: var(--space-sm);
+      }
+
+      .button-wrapper {
+        width: 240px;
+        height: 52px;
+      }
+
+      .button-frame {
+        width: 240px;
+        height: 52px;
+        transform: translate(6px, 6px);
+      }
+
+      .main-button {
+        width: 240px;
+        height: 52px;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+      }
+
+      .button-wrapper:hover .button-frame {
+        transform: translate(0, 0);
+      }
+
+      /* Stats stacked on mobile */
+      .stats-section {
+        padding: 72px var(--space-sm);
+      }
+
+      .stats-inner {
+        flex-direction: column;
+        gap: 0;
+        align-items: center;
+      }
+
+      .stat-item {
+        padding: 36px 0;
+      }
+
+      .stat-divider {
+        width: 48px;
+        height: 1px;
+      }
+
+      .stat-number {
+        font-size: 52px;
+      }
+
+      .stat-label {
+        font-size: 15px;
+      }
+
+      /* Capabilities - Mobile */
+      .cap-spacer {
+        height: 120vh;
+      }
+
+      .cap-card {
+        top: 60px;
+        width: calc(100% - 32px);
+        max-width: none;
+        padding: 40px 40px 80px 40px;
+        margin-bottom: 25px;
+        min-height: 600px;
+      }
+      
+      .cap-card[data-card="0"] { z-index: 1; }
+      .cap-card[data-card="1"] { z-index: 2; }
+      .cap-card[data-card="2"] { z-index: 3; }
+
+      .cap-content {
+        max-width: 100%;
+      }
+
+      .cap-eyebrow {
+        font-size: 18px;
+      }
+
+      .cap-main-copy {
+        font-size: 16px;
+      }
+
+      .cap-sub-head {
+        font-size: 14px;
+      }
+
+      .cap-sub-item {
+        padding-left: 18px;
+      }
+
+      .cap-sub-track,
+      .cap-sub-fill {
+        width: 2px;
+      }
+
+      .cap-sub-text {
+        font-size: 13px;
+      }
+
+      .capabilities {
+        padding-bottom: 30px;
+        scroll-margin-top: 90px;
+      }
+
+      /* Track Record - Mobile */
+      .track-record {
+        padding: 60px 0 60px;
+      }
+
+      .track-record-title {
+        font-size: 28px;
+        margin-bottom: 40px;
+        padding: 0 var(--space-sm);
+      }
+
+      .track-record-cards {
+        padding: 0 calc(50% - 180px);
+      }
+
+      .track-card {
+        width: 280px;
+        height: 240px;
+        padding: 32px 24px;
+      }
+
+      .track-card-number {
+        font-size: 40px;
+      }
+
+      .track-card-desc1,
+      .track-card-desc2 {
+        font-size: 15px;
+      }
+
+      .track-card-time {
+        font-size: 12px;
+      }
+
+      .track-divider {
+        height: 160px;
+        margin: 0 24px;
+      }
+
+      .track-record::before,
+      .track-record::after {
+        width: 50px;
+        top: 60px;
+        bottom: 60px;
+        z-index: 100;
+      }
+
+      .track-record::before {
+        background: linear-gradient(to right,
+          var(--accent-brown) 0%,
+          rgba(41, 9, 0, 0.9) 20%,
+          rgba(41, 9, 0, 0.6) 40%,
+          rgba(41, 9, 0, 0.3) 60%,
+          rgba(41, 9, 0, 0.1) 80%,
+          rgba(41, 9, 0, 0) 100%
+        );
+      }
+
+      .track-record::after {
+        background: linear-gradient(to left,
+          var(--accent-brown) 0%,
+          rgba(41, 9, 0, 0.9) 20%,
+          rgba(41, 9, 0, 0.6) 40%,
+          rgba(41, 9, 0, 0.3) 60%,
+          rgba(41, 9, 0, 0.1) 80%,
+          rgba(41, 9, 0, 0) 100%
+        );
+      }
+
+      /* Final CTA - Mobile */
+      .final-cta {
+        padding: 96px var(--space-sm) 96px;
+      }
+
+      .final-cta-content {
+        gap: 40px;
+      }
+
+      .final-cta-headline {
+        font-size: 32px;
+        line-height: 1.0;
+        margin-bottom: -10px;
+      }
+
+      .final-cta-subheadline {
+        font-size: 16px;
+        line-height: 1.0;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* Footer - Mobile */
+      .footer {
+        padding: 40px var(--space-sm) 40px;
+      }
+
+      .footer-content {
+        gap: 12px;
+      }
+
+      .footer-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .footer-link {
+        font-size: 12px;
+      }
+
+      .footer-copyright {
+        font-size: 11px;
+      }
+
+      .footer-separator {
+        font-size: 12px;
+      }
+    }
+
+    /* ========================================
+       PREFERS-REDUCED-MOTION
+       ======================================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== NAVIGATION ==================== -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">Vanni Partners</a>
+      <div class="nav-links">
+        <a href="#capabilities" class="nav-link">Capabilities</a>
+        <span class="nav-separator">|</span>
+        <a href="#track-record" class="nav-link">Track Record</a>
+        <span class="nav-separator">|</span>
+        <a href="#cta-button" class="nav-link-cta" id="nav-get-in-touch">Get In Touch</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== HAMBURGER (outside nav for z-index) ==================== -->
+  <button class="hamburger" id="hamburger" type="button"
+          aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+    <span class="hamburger-line"></span>
+    <span class="hamburger-line"></span>
+    <span class="hamburger-line"></span>
+  </button>
+
+  <!-- ==================== MOBILE MENU ==================== -->
+  <div class="mobile-menu" id="mobile-menu" aria-label="Navigation menu">
+    <nav class="mobile-menu-links" aria-label="Mobile navigation">
+      <a href="#capabilities" class="mobile-menu-link">Capabilities</a>
+      <a href="#track-record" class="mobile-menu-link">Track Record</a>
+      <a href="#cta-button" class="mobile-menu-link" id="mobile-get-in-touch">Get In Touch</a>
+    </nav>
+  </div>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+
+      <p class="hero-eyebrow">Deal Origination Infrastructure</p>
+
+      <div class="hero-divider"></div>
+
+      <h1 class="hero-headline">
+        The Pipeline Engine Built for Capital-Intensive Verticals
+      </h1>
+
+      <p class="hero-subheadline">
+        Proprietary acquisition systems delivering continuous pre-qualified deal flow
+      </p>
+
+      <div class="button-wrapper" id="cta-button">
+        <div class="button-frame"></div>
+        <button class="main-button" onclick="window.location.href='#contact'">
+          Access System
+          <span class="arrow-icon">→</span>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== STATS SECTION ==================== -->
+  <section class="stats-section" id="track-record">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <div class="stat-number" data-target="50" data-prefix="$" data-suffix="M+">$0M+</div>
+        <div class="stat-label">Pipeline Value</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="200" data-prefix="" data-suffix="+">0+</div>
+        <div class="stat-label">Qualified Opportunities</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="30" data-prefix="" data-suffix="+">0+</div>
+        <div class="stat-label">Active Relationships</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CAPABILITIES SECTION ==================== -->
+  <section class="capabilities" id="capabilities">
+
+    <!-- Card 1 -->
+    <div class="cap-card" style="--card-index: 0" data-card="0">
+      <div class="cap-content">
+          <h3 class="cap-eyebrow">Complete Origination Infrastructure</h3>
+          <p class="cap-main-copy">We build and operate the entire engine that generates qualified pipeline. Targeting, engagement systems, qualification, and opportunity management integrated into one operation.</p>
+          <div class="cap-subs">
+            <div class="cap-sub-item">
+              <div class="cap-sub-track"></div>
+              <div class="cap-sub-fill"></div>
+              <p class="cap-sub-head">Fully integrated system:</p>
+              <div class="cap-sub-reveal">
+                <p class="cap-sub-text">All origination components managed as one coordinated operation, from target identification through data enrichment and sequencing to qualifying conversations.</p>
+              </div>
+            </div>
+            <div class="cap-sub-item">
+              <div class="cap-sub-track"></div>
+              <div class="cap-sub-fill"></div>
+              <p class="cap-sub-head">Relentless intelligence capture:</p>
+              <div class="cap-sub-reveal">
+                <p class="cap-sub-text">Every prospect interaction feeds back into targeting and positioning refinement.</p>
+              </div>
+            </div>
+            <div class="cap-sub-item">
+              <div class="cap-sub-track"></div>
+              <div class="cap-sub-fill"></div>
+              <p class="cap-sub-head">From targeting to qualified opportunity:</p>
+              <div class="cap-sub-reveal">
+                <p class="cap-sub-text">Systems designed to surface the conversations that matter while filtering out noise.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    <div class="cap-spacer"></div>
+
+    <!-- Card 2 -->
+    <div class="cap-card" style="--card-index: 1" data-card="1">
+      <div class="cap-content">
+        <h3 class="cap-eyebrow">Speed to Value</h3>
+          <p class="cap-main-copy">Infrastructure deployed and importing pipeline within the first week.</p>
+          <div class="cap-subs">
+            <div class="cap-sub-item">
+              <div class="cap-sub-track"></div>
+              <div class="cap-sub-fill"></div>
+              <p class="cap-sub-head">Accelerated activation:</p>
+              <div class="cap-sub-reveal">
+                <p class="cap-sub-text">We build your target universe, establish sender infrastructure, craft positioning, and deploy sequences within the first week.</p>
+              </div>
+            </div>
+            <div class="cap-sub-item">
+              <div class="cap-sub-track"></div>
+              <div class="cap-sub-fill"></div>
+              <p class="cap-sub-head">Dedicated deployment support:</p>
+              <div class="cap-sub-reveal">
+                <p class="cap-sub-text">In-house specialists ensure infrastructure performs immediately, not after months of iteration.</p>
+              </div>
+            </div>
+            <div class="cap-sub-item">
+              <div class="cap-sub-track"></div>
+              <div class="cap-sub-fill"></div>
+              <p class="cap-sub-head">Fast time to qualified opportunity:</p>
+              <div class="cap-sub-reveal">
+                <p class="cap-sub-text">Most engagements surface qualified mandates within 14 days of activation.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    <div class="cap-spacer"></div>
+
+    <!-- Card 3 -->
+    <div class="cap-card" style="--card-index: 2" data-card="2">
+      <div class="cap-content">
+        <h3 class="cap-eyebrow">Pipeline Flywheel</h3>
+          <p class="cap-main-copy">Every cycle of targeting, engagement, and qualification sharpens the next, so your pipeline improves autonomously while your team focuses on deal advancement and close.</p>
+          <div class="cap-subs">
+            <div class="cap-sub-item">
+              <div class="cap-sub-track"></div>
+              <div class="cap-sub-fill"></div>
+              <p class="cap-sub-head">Self-maintaining targeting:</p>
+              <div class="cap-sub-reveal">
+                <p class="cap-sub-text">Systems continuously discover, enrich, and score prospects so your target universe and pipeline stay top of market.</p>
+              </div>
+            </div>
+            <div class="cap-sub-item">
+              <div class="cap-sub-track"></div>
+              <div class="cap-sub-fill"></div>
+              <p class="cap-sub-head">Automated engagement orchestration:</p>
+              <div class="cap-sub-reveal">
+                <p class="cap-sub-text">Outreach, response handling, data capture, and follow-up managed without manual intervention.</p>
+              </div>
+            </div>
+            <div class="cap-sub-item">
+              <div class="cap-sub-track"></div>
+              <div class="cap-sub-fill"></div>
+              <p class="cap-sub-head">Performance optimization:</p>
+              <div class="cap-sub-reveal">
+                <p class="cap-sub-text">Ongoing analysis of engagement patterns, response rates, and qualification criteria identifies what's working and refines approach based on real market response.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    <div class="cap-spacer" style="height: 80vh;"></div>
+
+  </section>
+
+  <!-- ==================== TRACK RECORD SECTION ==================== -->
+  <section class="track-record" id="track-record-section">
+    <h2 class="track-record-title">Representative Engagements</h2>
+    <div class="track-record-scroll-container">
+      <div class="track-record-cards">
+        
+        <!-- Cloned cards (for infinite scroll - end) -->
+        <div class="track-card track-card-clone">
+          <div class="track-card-number">$12M</div>
+          <div class="track-card-desc1">Origination Pipeline</div>
+          <div class="track-card-desc2">Equipment Lessor</div>
+          <div class="track-card-time">Q4 2024</div>
+        </div>
+        <div class="track-divider"></div>
+
+        <!-- Original Card 1 -->
+        <div class="track-card" data-card="1">
+          <div class="track-card-number">26</div>
+          <div class="track-card-desc1">Pre-Qualified Targets</div>
+          <div class="track-card-desc2">Merchant Cash Advance</div>
+          <div class="track-card-time">60 Days</div>
+        </div>
+        <div class="track-divider"></div>
+
+        <!-- Original Card 2 -->
+        <div class="track-card" data-card="2">
+          <div class="track-card-number">31</div>
+          <div class="track-card-desc1">Pre-Qualified</div>
+          <div class="track-card-desc1">Acquisition Targets</div>
+          <div class="track-card-desc2">Middle Market M&A</div>
+          <div class="track-card-time">6 Weeks</div>
+        </div>
+        <div class="track-divider"></div>
+
+        <!-- Original Card 3 -->
+        <div class="track-card" data-card="3">
+          <div class="track-card-number">$23M</div>
+          <div class="track-card-desc1">Deal Flow</div>
+          <div class="track-card-desc2">CRE Bridge Lender</div>
+          <div class="track-card-time">Q2 2025</div>
+        </div>
+        <div class="track-divider"></div>
+
+        <!-- Original Card 4 -->
+        <div class="track-card" data-card="4">
+          <div class="track-card-number">53</div>
+          <div class="track-card-desc1">Pre-Qualified Mandates</div>
+          <div class="track-card-desc2">SMB Acquisition Search</div>
+          <div class="track-card-time">12 Weeks</div>
+        </div>
+        <div class="track-divider"></div>
+
+        <!-- Original Card 5 -->
+        <div class="track-card" data-card="5">
+          <div class="track-card-number">$12M</div>
+          <div class="track-card-desc1">Origination Pipeline</div>
+          <div class="track-card-desc2">Equipment Lessor</div>
+          <div class="track-card-time">Q4 2024</div>
+        </div>
+        <div class="track-divider"></div>
+
+        <!-- Cloned cards (for infinite scroll - start) -->
+        <div class="track-card track-card-clone">
+          <div class="track-card-number">26</div>
+          <div class="track-card-desc1">Pre-Qualified Targets</div>
+          <div class="track-card-desc2">Merchant Cash Advance</div>
+          <div class="track-card-time">60 Days</div>
+        </div>
+        <div class="track-divider"></div>
+
+        <div class="track-card track-card-clone">
+          <div class="track-card-number">31</div>
+          <div class="track-card-desc1">Pre-Qualified</div>
+          <div class="track-card-desc1">Acquisition Targets</div>
+          <div class="track-card-desc2">Middle Market M&A</div>
+          <div class="track-card-time">6 Weeks</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FINAL CTA SECTION ==================== -->
+  <section class="final-cta">
+    <div class="final-cta-content">
+      <h2 class="final-cta-headline">You can make more. Simple as.</h2>
+      <p class="final-cta-subheadline">Schedule a consultation to assess an engagement and model your pipeline.<br>Complimentary. Confidential. Fast.</p>
+      <div class="button-wrapper">
+        <div class="button-frame"></div>
+        <button class="main-button" onclick="window.location.href='#contact'">
+          Access System
+          <span class="arrow-icon">→</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="footer-content">
+      <p class="footer-copyright">© 2026 Vanni Partners. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="legal-notice.html" class="footer-link">Legal Notice</a>
+        <span class="footer-separator">|</span>
+        <a href="privacy-policy.html" class="footer-link">Privacy Policy</a>
+        <span class="footer-separator">|</span>
+        <a href="terms-of-service.html" class="footer-link">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JS ==================== -->
+  <script>
+    // Nav scroll effect
+    (function() {
+      var nav = document.getElementById('nav');
+      var ticking = false;
+
+      window.addEventListener('scroll', function() {
+        if (!ticking) {
+          window.requestAnimationFrame(function() {
+            if (window.scrollY > 40) {
+              nav.classList.add('scrolled');
+            } else {
+              nav.classList.remove('scrolled');
+            }
+            ticking = false;
+          });
+          ticking = true;
+        }
+      });
+    })();
+
+    // Hamburger menu toggle
+    (function() {
+      var hamburger = document.getElementById('hamburger');
+      var mobileMenu = document.getElementById('mobile-menu');
+      var menuLinks = mobileMenu.querySelectorAll('.mobile-menu-link');
+
+      function openMenu() {
+        hamburger.classList.add('active');
+        mobileMenu.classList.add('active');
+        hamburger.setAttribute('aria-expanded', 'true');
+        hamburger.setAttribute('aria-label', 'Close menu');
+      }
+
+      function closeMenu() {
+        hamburger.classList.remove('active');
+        mobileMenu.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
+        hamburger.setAttribute('aria-label', 'Open menu');
+      }
+
+      hamburger.addEventListener('click', function() {
+        if (hamburger.classList.contains('active')) {
+          closeMenu();
+        } else {
+          openMenu();
+        }
+      });
+
+      // Close menu when a link is clicked
+      menuLinks.forEach(function(link) {
+        link.addEventListener('click', function() {
+          closeMenu();
+        });
+      });
+
+      // Close on Escape key
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && mobileMenu.classList.contains('active')) {
+          closeMenu();
+          hamburger.focus();
+        }
+      });
+    })();
+
+    // Smooth scroll for all anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        var targetId = this.getAttribute('href');
+        var isGetInTouch = this.id === 'nav-get-in-touch' || this.id === 'mobile-get-in-touch';
+
+        if (isGetInTouch) {
+          // Scroll so nav bottom edge aligns with the hero divider line
+          var divider = document.querySelector('.hero-divider');
+          var navHeight = document.querySelector('.nav-inner').offsetHeight;
+          var dividerTop = divider.getBoundingClientRect().top + window.pageYOffset;
+          window.scrollTo({ top: dividerTop - navHeight + 3, behavior: 'smooth' });
+        } else {
+          var target = document.querySelector(targetId);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      });
+    });
+
+    // Capabilities: progressive reveal + fill — flat sticky cards with spacers
+    (function() {
+      var cards = document.querySelectorAll('.cap-card');
+      var spacers = document.querySelectorAll('.cap-spacer');
+      if (!cards.length || !spacers.length) return;
+
+      var ticking = false;
+
+      function updateReveals() {
+        cards.forEach(function(card, index) {
+          var spacer = spacers[index];
+          if (!spacer) return;
+
+          var subItems = card.querySelectorAll('.cap-sub-item');
+          var count = subItems.length;
+          if (!count) return;
+
+          // Card bottom in viewport (when sticky, this is stable at top + cardHeight)
+          var cardRect = card.getBoundingClientRect();
+          var cardBottom = cardRect.bottom;
+          var spacerRect = spacer.getBoundingClientRect();
+          var spacerHeight = spacer.offsetHeight;
+
+          // Progress: 0 when spacer top reaches card bottom, 1 when spacer has fully scrolled past
+          var progress = (cardBottom - spacerRect.top) / spacerHeight;
+          progress = Math.max(0, Math.min(1, progress));
+
+          subItems.forEach(function(item, i) {
+            var reveal = item.querySelector('.cap-sub-reveal');
+            var fill = item.querySelector('.cap-sub-fill');
+
+            // Hyros-style chunked animation: each segment gets accelerated and locks HARD at 100%
+            var segStart = i / count;
+            var segEnd = (i + 1) / count;
+            var segLength = segEnd - segStart;
+
+            // Text reveal trigger — earlier at 5% into the segment
+            var revealThreshold = segStart + segLength * 0.05;
+
+            // Accelerated fill zone: starts at 5%, completes at 55% of segment (even faster, harder lock)
+            var fillStart = segStart + segLength * 0.05;
+            var fillEnd = segStart + segLength * 0.55;
+            var fillZoneLength = fillEnd - fillStart;
+
+            if (progress >= revealThreshold) {
+              reveal.classList.add('revealed');
+              fill.classList.add('active');
+
+              // Fill progress within accelerated zone
+              if (progress < fillEnd) {
+                var fillProgress = (progress - fillStart) / fillZoneLength;
+                fillProgress = Math.max(0, Math.min(1, fillProgress));
+                fill.style.height = (fillProgress * 100) + '%';
+                fill.style.transition = 'none'; // Smooth during filling
+              } else {
+                // HARD LOCK at 100% (instant snap, no transition)
+                fill.style.height = '100%';
+                fill.style.transition = 'height 50ms ease-out'; // Quick snap to 100%
+              }
+            } else {
+              reveal.classList.remove('revealed');
+              fill.classList.remove('active');
+              fill.style.height = '0%';
+              fill.style.transition = 'none';
+            }
+          });
+        });
+      }
+
+      window.addEventListener('scroll', function() {
+        if (!ticking) {
+          window.requestAnimationFrame(function() {
+            updateReveals();
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }, { passive: true });
+
+      updateReveals();
+    })();
+
+    // Animated counters with Intersection Observer
+    (function() {
+      var counters = document.querySelectorAll('.stat-number');
+      var hasAnimated = false;
+
+      function easeOutQuad(t) {
+        return t * (2 - t);
+      }
+
+      function animateCounter(el) {
+        var target = parseInt(el.getAttribute('data-target'), 10);
+        var prefix = el.getAttribute('data-prefix') || '';
+        var suffix = el.getAttribute('data-suffix') || '';
+        var duration = 2000;
+        var startTime = null;
+
+        function step(timestamp) {
+          if (!startTime) startTime = timestamp;
+          var progress = Math.min((timestamp - startTime) / duration, 1);
+          var easedProgress = easeOutQuad(progress);
+          var current = Math.floor(easedProgress * target);
+
+          el.textContent = prefix + current + suffix;
+
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else {
+            el.textContent = prefix + target + suffix;
+          }
+        }
+
+        requestAnimationFrame(step);
+      }
+
+      function handleIntersect(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting && !hasAnimated) {
+            hasAnimated = true;
+            counters.forEach(function(counter) {
+              animateCounter(counter);
+            });
+          }
+        });
+      }
+
+      var observer = new IntersectionObserver(handleIntersect, {
+        threshold: 0.3
+      });
+
+      var statsSection = document.querySelector('.stats-section');
+      if (statsSection) {
+        observer.observe(statsSection);
+      }
+    })();
+
+    // Center Track Record carousel on cards 2 & 3 with infinite scroll
+    (function() {
+      var scrollContainer = document.querySelector('.track-record-scroll-container');
+      if (!scrollContainer) return;
+
+      var isMobile = window.innerWidth <= 480;
+      var isTablet = window.innerWidth <= 768 && window.innerWidth > 480;
+      
+      var cardWidth, dividerWidth;
+      if (isMobile) {
+        cardWidth = 280;
+        dividerWidth = 48 + 1;
+      } else if (isTablet) {
+        cardWidth = 350;
+        dividerWidth = 64 + 1;
+      } else {
+        cardWidth = 400;
+        dividerWidth = 80 + 1;
+      }
+
+      var singleCardWidth = cardWidth + dividerWidth;
+      
+      // Initial position: Center on Card 2 & 3
+      var initialScroll = singleCardWidth * 2;
+      scrollContainer.scrollLeft = initialScroll;
+
+      var repositioning = false;
+
+      // Infinite scroll logic - no debounce, immediate response
+      scrollContainer.addEventListener('scroll', function() {
+        if (repositioning) return;
+        
+        var scrollPos = scrollContainer.scrollLeft;
+        var maxScroll = scrollContainer.scrollWidth - scrollContainer.clientWidth;
+        
+        // Scroll right edge - jumped past Card 5
+        if (scrollPos >= maxScroll - 5) {
+          repositioning = true;
+          scrollContainer.scrollLeft = singleCardWidth;
+          requestAnimationFrame(function() {
+            repositioning = false;
+          });
+        }
+        
+        // Scroll left edge - jumped before Card 1
+        else if (scrollPos <= 5) {
+          repositioning = true;
+          scrollContainer.scrollLeft = singleCardWidth * 5;
+          requestAnimationFrame(function() {
+            repositioning = false;
+          });
+        }
+      }, { passive: true });
+
+      // Handle window resize
+      window.addEventListener('resize', function() {
+        var newMobile = window.innerWidth <= 480;
+        var newTablet = window.innerWidth <= 768 && window.innerWidth > 480;
+        
+        if (newMobile !== isMobile || newTablet !== isTablet) {
+          location.reload();
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
